@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1120">
+<meta name="description" content="منصة وسيطة للدروس الخصوصية: أساتذة موثّقون للمراحل الابتدائية والمتوسطة والثانوية، أونلاين وحضوري، فردي ومجموعات.">
+<title>&lt;cipher school/&gt; — منصة الدروس الخصوصية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310B981'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='700' text-anchor='middle' fill='%2304281e' font-family='Arial'%3Ecs%3C/text%3E%3C/svg%3E">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('cs-theme')||'dark')}catch(e){}</script>
+<link rel="stylesheet" href="./style.css">
+<script src="./diag.js"></script>
+</head>
+<body>
+<noscript><div class="announce">يتطلب هذا الموقع تفعيل JavaScript ليعمل بشكل صحيح.</div></noscript>
+
+<div id="announce" class="announce hidden" role="status"></div>
+
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="#view=home" aria-label="الرئيسية">
+      <span class="brand-logo" dir="ltr">cs</span>
+      <span dir="ltr" class="ltr brand-name">&lt;cipher school/&gt;</span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="التنقل الرئيسي">
+      <a href="#view=home" data-nav="home">الرئيسية</a>
+      <a href="#view=market" data-nav="market">سوق الأساتذة</a>
+      <a href="#view=sessions" data-nav="sessions">الحصص الجماعية</a>
+      <a href="#view=student" data-nav="student"><span dir="ltr" class="ltr">73 Cipher student</span></a>
+      <a href="#view=teacher" data-nav="teacher"><span dir="ltr" class="ltr">cipher 73 teacher</span></a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" data-theme-toggle aria-label="تبديل الثيم" type="button"></button>
+      <div id="user-area"></div>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="app">
+  <div id="setup-notice"></div>
+  <section class="view" id="view-home"></section>
+  <section class="view" id="view-market"></section>
+  <section class="view" id="view-sessions"></section>
+  <section class="view" id="view-profile"></section>
+  <section class="view" id="view-auth"></section>
+  <section class="view" id="view-student"></section>
+  <section class="view" id="view-teacher"></section>
+
+  <footer class="footer">
+    <div><span dir="ltr" class="ltr brand-name">&lt;cipher school/&gt;</span> — المراحل: الابتدائية • المتوسطة • الثانوية</div>
+    <div class="small mt-8">بوابة الطلاب: <span dir="ltr" class="ltr">73 Cipher student</span> &nbsp;|&nbsp; بوابة الأساتذة: <span dir="ltr" class="ltr">cipher 73 teacher</span></div>
+    <div class="contact">
+      <a class="btn btn-wa btn-sm" href="https://wa.me/249917099844" target="_blank" rel="noopener"><span data-icon="whatsapp"></span> واتساب الوسيط <span dir="ltr" class="ltr">249917099844</span></a>
+      <a class="btn btn-tg btn-sm" href="https://t.me/cipher_73" target="_blank" rel="noopener"><span data-icon="telegram"></span> تليجرام <span dir="ltr" class="ltr">@cipher_73</span></a>
+    </div>
+    <div class="xs">الوسيط والمطور • جميع الحقوق محفوظة</div>
+  </footer>
+</main>
+
+<nav class="bottom-nav" id="bottom-nav" aria-label="التنقل السفلي">
+  <button class="nav-item" data-action="go" data-view="home" data-nav="home" type="button"><span data-icon="home"></span>الرئيسية</button>
+  <button class="nav-item" data-action="go" data-view="market" data-nav="market" type="button"><span data-icon="users"></span>الأساتذة</button>
+  <button class="nav-item" data-action="go" data-view="sessions" data-nav="sessions" type="button"><span data-icon="calendar"></span>الحصص</button>
+  <button class="nav-item" data-action="go" data-view="me" data-nav="me" type="button"><span data-icon="user"></span>حسابي</button>
+</nav>
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script src="./app.js?v=2"></script>
+</body>
+</html>
