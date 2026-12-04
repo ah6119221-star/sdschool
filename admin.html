@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1120">
+<title>لوحة الإدارة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310B981'/%3E%3Ctext x='6' y='24' font-size='22' font-weight='700' fill='%2304281e' font-family='Arial'%3Ec%3Ctspan font-size='11' dy='-9'%3E73%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('cs-theme')||'dark')}catch(e){}</script>
+<link rel="stylesheet" href="./style.css">
+<script src="./diag.js"></script>
+</head>
+<body>
+<noscript><div class="announce">يتطلب هذا الموقع تفعيل JavaScript.</div></noscript>
+
+<header class="topbar">
+  <div class="container">
+    <div class="brand" style="cursor:default">
+      <span class="brand-logo" dir="ltr">c<sup>73</sup></span>
+      <span dir="ltr" class="ltr brand-name">&lt;cipher school/&gt;</span>
+      <span class="badge badge-verified"><span data-icon="shield"></span> الإدارة</span>
+    </div>
+    <nav class="top-nav hidden" id="top-nav" aria-label="أقسام الإدارة">
+      <a href="#" data-action="nav" data-view="overview" data-nav="overview">نظرة عامة</a>
+      <a href="#" data-action="nav" data-view="teachers" data-nav="teachers">الأساتذة <span class="badge badge-warn hidden" data-badge="teachers"></span></a>
+      <a href="#" data-action="nav" data-view="sessions" data-nav="sessions">الحصص الجماعية</a>
+      <a href="#" data-action="nav" data-view="bookings" data-nav="bookings">الحجوزات <span class="badge badge-warn hidden" data-badge="bookings"></span></a>
+      <a href="#" data-action="nav" data-view="settings" data-nav="settings">الإعدادات</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" data-theme-toggle aria-label="تبديل الثيم" type="button"></button>
+      <span id="admin-actions" class="flex gap-8 hidden">
+        <button class="icon-btn" data-action="refresh" type="button" aria-label="تحديث البيانات" title="تحديث"><span data-icon="refresh"></span></button>
+        <button class="icon-btn" data-action="logout" type="button" aria-label="تسجيل الخروج" title="تسجيل الخروج"><span data-icon="logout"></span></button>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- شاشة الدخول -->
+  <section id="screen-login" class="hidden">
+    <div class="auth-wrap">
+      <div class="card auth-card">
+        <div class="auth-logo">
+          <div class="brand-logo" dir="ltr">c<sup>73</sup></div>
+          <h2 style="margin-bottom:2px">دخول الإدارة</h2>
+          <div class="muted small">منطقة محمية — للأدمن فقط</div>
+        </div>
+        <div id="login-notice"></div>
+        <form id="admin-login-form" novalidate>
+          <div id="login-error"></div>
+          <div class="field"><label for="al-email">البريد الإلكتروني</label><input id="al-email" type="email" dir="ltr" autocomplete="email" required></div>
+          <div class="field"><label for="al-pass">كلمة المرور</label><input id="al-pass" type="password" dir="ltr" autocomplete="current-password" required></div>
+          <button class="btn btn-primary btn-block" type="submit">دخول</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- شاشة الرفض -->
+  <section id="screen-denied" class="hidden">
+    <div class="card denied">
+      <div class="v-ic verify-box" style="display:inline-grid;width:60px;height:60px;border-radius:50%;place-items:center;padding:0;color:var(--danger)"><span data-icon="lock"></span></div>
+      <h2 class="mt-12">غير مصرّح لك</h2>
+      <p class="muted">هذا الحساب لا يملك صلاحية الدخول إلى لوحة الإدارة. تم تسجيل الخروج تلقائياً.</p>
+      <button class="btn btn-primary" data-action="to-login" type="button">العودة لتسجيل الدخول</button>
+    </div>
+  </section>
+
+  <!-- التطبيق -->
+  <section id="screen-app" class="hidden">
+    <div class="view" id="view-overview"></div>
+    <div class="view" id="view-teachers"></div>
+    <div class="view" id="view-sessions"></div>
+    <div class="view" id="view-bookings"></div>
+    <div class="view" id="view-settings"></div>
+  </section>
+</main>
+
+<nav class="bottom-nav hidden" id="bottom-nav" aria-label="أقسام الإدارة">
+  <button class="nav-item" data-action="nav" data-view="overview" data-nav="overview" type="button"><span data-icon="dashboard"></span>عامة</button>
+  <button class="nav-item" data-action="nav" data-view="teachers" data-nav="teachers" type="button"><span data-icon="users"></span>الأساتذة<span class="count hidden" data-badge="teachers"></span></button>
+  <button class="nav-item" data-action="nav" data-view="sessions" data-nav="sessions" type="button"><span data-icon="calendar"></span>الحصص</button>
+  <button class="nav-item" data-action="nav" data-view="bookings" data-nav="bookings" type="button"><span data-icon="inbox"></span>الحجوزات<span class="count hidden" data-badge="bookings"></span></button>
+  <button class="nav-item" data-action="nav" data-view="settings" data-nav="settings" type="button"><span data-icon="settings"></span>الإعدادات</button>
+</nav>
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script src="./admin.js?v=2"></script>
+</body>
+</html>
